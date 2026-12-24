@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#079bd2">
+  <meta name="description" content="eYuMie Uganda online shopping and retail delivery">
+  <title>eYuMie | Shop With Pride</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="delivery-strip">🚚 Fast & reliable delivery in Kampala, Mukono, Mbale, Iganga, Kamuli & Jinja <span>🔒 Secure shopping</span><span>☎ Support: Chat / WhatsApp</span></div>
+  <header class="header">
+    <a class="brand" href="#" aria-label="eYuMie home"><img class="brand-logo" src="assets/eyumie-logo.jpg" alt="Official eYuMie logo"><span><b>eYuMie</b><small>Uganda's Online Shopping & Delivery Store</small></span></a>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Search products, brands and categories…" autocomplete="off" aria-label="Search products">
+      <button id="searchBtn" aria-label="Search">⌕</button>
+      <div id="suggestions" class="suggestions" hidden></div>
+    </div>
+    <nav class="head-actions" aria-label="Customer shortcuts"><button class="alert-shortcut" data-toast="Notifications will appear here" aria-label="Notifications">🔔<small>Alerts</small></button><button class="header-subscribe" id="headerSubscribe" aria-label="Subscribe to eYuMie updates">✉<small>Subscribe</small></button><button data-toast="Your wishlist is ready">♡<small>Wishlist</small></button><button data-toast="Your order history will appear here">▣<small>My Orders</small></button></nav>
+    <button class="cart-head" id="cartOpen">🛒 <span id="cartCount">0</span><small>Cart</small></button>
+  </header>
+  <nav class="category-nav" aria-label="Product categories">
+    <button class="all-categories" data-category="All">☰ All Categories</button>
+    <div id="categoryNav" class="category-scroll"></div>
+  </nav>
+
+  <main>
+    <section class="hero" aria-label="Promotions">
+      <div class="hero-copy"><p class="eyebrow">WELCOME TO eYuMie</p><h1 id="heroTitle">Shop eYuMie,<br>Shop With Pride</h1><p id="heroText">A wide product range. Secure payments. Reliable delivery.</p><div class="ticks">✓ Wide product range　 ✓ Secure payments<br>✓ Fast & reliable delivery　 ✓ Quality you can trust</div><button class="primary" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">Shop Now →</button></div>
+      <div class="hero-art"><img class="real-delivery-rider" src="assets/delivery-rider-real-photo.png" alt="Real delivery rider wearing a helmet on a delivery motorcycle in a modern city"><div class="photo-brand-tag"><img src="assets/eyumie-logo.jpg" alt="eYuMie"><span>DELIVERY</span></div></div>
+      <button class="hero-arrow prev" id="heroPrev" aria-label="Previous slide">‹</button><button class="hero-arrow next" id="heroNext" aria-label="Next slide">›</button>
+      <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <section class="quick-links">
+      <a href="#products">🛍️<b>Shop Now</b></a><a href="#offers">🏷️<b>Today's Offers</b></a><a href="#offers">🔥<b>Saturday Offers</b></a><a href="#delivery">🚚<b>Track Delivery</b></a><a href="#delivery">📍<b>Delivery Areas</b></a><a href="#payments">💳<b>Payment Methods</b></a><a href="#support">🎧<b>Help & Support</b></a><a href="#policies">📄<b>Policies</b></a>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><h2>Shop by Category</h2><a href="#products">View all categories →</a></div>
+      <div id="categoryTiles" class="category-tiles"></div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-heading product-heading"><h2>Featured Products</h2><div class="tabs" id="productTabs"><button class="active" data-tab="Recommended">Recommended</button><button data-tab="New Arrivals">New Arrivals</button><button data-tab="Best Sellers">Best Sellers</button><button data-tab="Deals">Deals</button></div>
+        <div class="product-tools"><select id="sortSelect" aria-label="Sort products"><option value="default">Sort: Featured</option><option value="az">Name: A–Z</option></select><button id="clearFilters">Clear filters</button></div>
+      </div>
+      <p class="muted" id="resultCount" aria-live="polite"></p>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section class="saturday" id="offers"><div><strong>🎉 Saturday Offers</strong><span>Exclusive deals every Saturday — limited time only</span></div><div class="countdown"><b id="days">--</b><small>Days</small><b id="hours">--</b><small>Hours</small><b id="mins">--</b><small>Mins</small><b id="secs">--</b><small>Secs</small></div><a href="#products">Explore offers →</a></section>
+
+    <section class="benefits" id="delivery"><article>🚚<b>Fast Delivery</b><small>To our approved delivery areas</small></article><article>🛡️<b>Secure Payments</b><small>Available payment options</small></article><article>📦<b>Easy Returns</b><small>According to approved policy</small></article><article id="support">🎧<b>Live Support</b><small>Chat, WhatsApp or call</small></article><article>🏅<b>Genuine Products</b><small>Quality you can trust</small></article><article>📱<b>Shop on the Go</b><small>Installable app experience</small></article></section>
+    <section class="info-grid" id="payments">
+      <article class="payment-panel"><h3>💳 Payment methods</h3><p>Choose from the payment methods available for your order at checkout.</p><div class="payment-methods">
+        <span class="payment-chip airtel"><img class="payment-logo airtel-logo" src="https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg" alt="Airtel logo"><b>Airtel Money</b></span>
+        <span class="payment-chip mtn"><img class="payment-logo mtn-logo" src="https://upload.wikimedia.org/wikipedia/commons/a/af/MTN_Logo.svg" alt="MTN logo"><b>MTN Mobile Money</b><small>Future</small></span>
+        <span class="payment-chip bank"><span class="bank-mark">▤</span><b>Bank transfer</b><small>Future</small></span>
+        <span class="payment-chip card"><span class="visa-mark">VISA</span><b>Visa</b></span>
+        <span class="payment-chip card"><span class="mc-mark"><i></i><i></i></span><b>Mastercard</b></span>
+        <span class="payment-chip cod"><span class="cash-mark">UGX</span><b>Cash on Delivery</b></span>
+      </div><p class="payment-rule">COD is permitted for orders below UGX 210,000. Orders of UGX 210,000 or more require online payment. No partial payments.</p></article>
+      <article id="deliveryAreas"><h3>🚚 Delivery coverage</h3><p>Kampala · Mukono · Mbale · Iganga · Kamuli · Jinja</p></article>
+      <article id="policies"><h3>📄 Policies & support</h3><p>Customer-facing policy pages will use the approved eYuMie wording. Contact support for assistance.</p></article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><img src="assets/eyumie-logo.jpg" alt="eYuMie logo"><p>Uganda's Online Shopping & Delivery Store</p><strong>Shop eYuMie, Shop With Pride</strong><button class="footer-profile" id="footerAccount" aria-label="Open customer profile sign up or sign in"><span aria-hidden="true">👤</span> Profile</button></div>
+    <div><h3>Shop</h3><a href="#products">Featured products</a><a href="#products">New arrivals</a><a href="#offers">Saturday offers</a></div>
+    <div><h3>Customer service</h3><a href="#delivery">Track delivery</a><a href="#support">Help & support</a><a href="#policies">Returns & policies</a></div>
+    <div><h3>More information</h3><a href="#delivery">Delivery areas</a><a href="#payments">Payment methods</a><a href="#policies">Customer policies</a></div>
+    <section class="newsletter" aria-labelledby="newsletterTitle"><div><h3 id="newsletterTitle">Subscribe to eYuMie news</h3><p>Get store news, announcements and offers in your inbox.</p></div><form id="newsletterForm"><label class="sr-only" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" placeholder="Enter your email address" required><button type="submit">Subscribe</button></form><small id="newsletterStatus" aria-live="polite">Subscription form preview — email service connection required.</small></section>
+    <section class="social-section"><h3>Follow eYuMie</h3><div class="social-links">
+      <a href="#" data-toast="Google Play app listing will be linked when the app is published." aria-label="Google Play Store"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#34a853" d="M4 3 18 16 4 29z"/><path fill="#4285f4" d="m4 3 18 9-4 4z"/><path fill="#fbbc04" d="m18 16 4 4-18 9z"/><path fill="#ea4335" d="m18 16 9-5q3 5 0 10z"/></svg><span>Play Store</span></a>
+      <a href="https://www.youtube.com/@eYuMi_Shop" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="6" fill="#ff0033"/><path d="m13 11 9 5-9 5z" fill="white"/></svg><span>YouTube</span></a>
+      <a href="#" data-toast="eYuMie Instagram link is awaiting confirmation." aria-label="Instagram"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="23.5" cy="8.5" r="1.8" fill="currentColor"/></svg><span>Instagram</span></a>
+      <a href="#" data-toast="eYuMie X link is awaiting confirmation." aria-label="X"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h6.5l15.5 24h-6.5zM26 4 7 28" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>X</span></a>
+      <a href="https://www.facebook.com/share/1Kzedd7HoK/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#1877f2" d="M28 16a12 12 0 1 0-13.9 11.9V19h-3v-3h3v-2.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.6.2 2.6.2V12h-1.5c-1.5 0-2 .9-2 1.9V16h3.4l-.5 3h-2.9v8.9A12 12 0 0 0 28 16"/></svg><span>Facebook</span></a>
+      <a href="https://www.tiktok.com/@eyumi_shop" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25f4ee" d="M18 3h5c.3 3 2 5 5 6v5c-2.3 0-4.5-.8-6-2v9a8 8 0 1 1-8-8v5a3 3 0 1 0 3 3z"/><path fill="#fe2c55" d="M16 5h5c.3 3 2 5 5 6v5c-2.3 0-4.5-.8-6-2v9a8 8 0 1 1-8-8v5a3 3 0 1 0 3 3z"/><path fill="white" d="M17 4h4c.3 3 2 5 5 6v4c-2 0-4-.8-5.5-2v9a6 6 0 1 1-6-6v4a2 2 0 1 0 2 2z"/></svg><span>TikTok</span></a>
+    </div></section>
+    <div class="copyright">© 2026 eYuMie. All rights reserved. · Uganda</div>
+  </footer>
+
+  <button class="floating-cart" id="floatingCart" aria-label="Open shopping cart" title="Drag to move · Tap to open">🛒<span id="floatCount">0</span></button>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true"><div class="drawer-head"><h2>Your Cart</h2><button id="cartClose" aria-label="Close cart">✕</button></div><div id="cartItems" class="cart-items"><p class="muted">Your cart is empty.</p></div><div class="cart-foot"><p id="cartBackendStatus">Your cart is saved on this device. Secure checkout will open when payment services are connected.</p><button class="primary" id="checkoutBtn">Continue to checkout</button></div></aside>
+  <section class="account-modal" id="accountModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="account-card"><button class="modal-close" id="accountClose" aria-label="Close">✕</button><img src="assets/eyumie-logo.jpg" alt="eYuMie"><h2 id="accountTitle">Your eYuMie account</h2><p>New to eYuMie? Sign up. Already have an account? Sign in.</p>
+      <div class="account-tabs"><button class="active" data-account-tab="register">Sign up</button><button data-account-tab="login">Sign in</button></div>
+      <form id="accountForm"><label for="accountName" id="accountNameLabel">Full name</label><input id="accountName" autocomplete="name" placeholder="Your full name" required><label for="accountEmail">Email address</label><input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com" required><label for="accountPhone">Phone number</label><input id="accountPhone" type="tel" autocomplete="tel" placeholder="Your phone number" required><label for="accountPassword">Password</label><input id="accountPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required><button class="primary" type="submit" id="accountSubmit">Sign up</button></form>
+      <small id="accountStatus" aria-live="polite">Sign up or sign in securely with your eYuMie account.</small>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
