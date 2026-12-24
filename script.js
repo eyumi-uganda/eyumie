@@ -18,7 +18,7 @@ const products = [
 const slides=[
   ["Shop eYuMie,","Shop eYuMie,<br>Shop With Pride","A wide product range. Secure payments. Reliable delivery."],
   ["Discover more","Discover More,<br>Enjoy More","Explore products across our growing catalogue."],
-  ["Delivery you can trust","Shop Today,<br>We Deliver","Serving Kampala, Mukono, Mbale, Iganga, Kamuli and Jinja."]
+  ["Delivery you can trust","Shop Today,<br>We Deliver to your door step","Serving Kampala, Mukono, Mbale, Iganga, Kamuli and Jinja."]
 ];
 let slide=0, activeTab="Recommended", activeCategory="All", cart=(()=>{try{return JSON.parse(localStorage.getItem("eyumie_cart")||"{}") }catch{return {}}})(), wished=new Set();
 const $=id=>document.getElementById(id);
